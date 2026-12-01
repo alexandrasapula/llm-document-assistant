@@ -42,12 +42,12 @@ def chat_engine(device, user_message, messages_queryset):
 
     if context and not needs_web:
         check_prompt = (
-            f"Вопрос: {user_message}\n"
-            f"Контекст: {context}\n"
-            f"Есть ли прямой ответ в этом контексте? Ответь только 'ДА' или 'НЕТ'."
+            f"Question: {user_message}\n"
+            f"Context: {context}\n"
+            f"Does this context contain a direct answer? Reply only 'YES' or 'NO'."
         )
         check_response = llm.invoke(check_prompt)
-        if "НЕТ" in check_response.content.upper():
+        if "NO" in check_response.content.upper().split():
             needs_web = True
 
     web_context = ""
